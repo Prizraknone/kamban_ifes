@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main_graph"
+    app:startDestination="@id/splashFragment">
+
+    <fragment
+        android:id="@+id/splashFragment"
+        android:name="com.seunome.task.ui.SplashFragment"
+        android:label="splash">
+        <action
+            android:id="@+id/action_splash_to_authentication"
+            app:destination="@id/authentication">
+            <!-- limpa a backstack (evita voltar p/ splash) -->
+            <argument android:name="dummy" android:defaultValue="true" />
+            <popUpTo app:destination="@id/splashFragment" app:inclusive="true"/>
+        </action>
+    </fragment>
+
+    <!-- Sub-gráfico de autenticação -->
+    <navigation
+        android:id="@+id/authentication"
+        app:startDestination="@id/loginFragment">
+
+        <fragment
+            android:id="@+id/loginFragment"
+            android:name="com.seunome.task.ui.auth.LoginFragment"
+            android:label="login">
+            <action
+                android:id="@+id/action_login_to_register"
+                app:destination="@id/registerFragment" />
+            <action
+                android:id="@+id/action_login_to_recover"
+                app:destination="@id/recoverAccountFragment" />
+            <action
+                android:id="@+id/action_login_to_home"
+                app:destination="@id/homeFragment" />
+        </fragment>
+
+        <fragment
+            android:id="@+id/registerFragment"
+            android:name="com.seunome.task.ui.auth.RegisterFragment"
+            android:label="register" />
+
+        <fragment
+            android:id="@+id/recoverAccountFragment"
+            android:name="com.seunome.task.ui.auth.RecoverAccountFragment"
+            android:label="recover" />
+    </navigation>
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.seunome.task.ui.home.HomeFragment"
+        android:label="home">
+        <action
+            android:id="@+id/action_home_to_formTask"
+            app:destination="@id/formTaskFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/formTaskFragment"
+        android:name="com.seunome.task.ui.form.FormTaskFragment"
+        android:label="formTask" />
+</navigation>
